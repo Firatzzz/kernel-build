@@ -34,7 +34,7 @@ jobs:
       TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
       KERNEL_BRANCH: ${{ inputs.branch }}
       DEFCONFIG: ${{ inputs.defconfig }}
-      KSU: ${{ inputs.use_ksu == false && '0' || '1' }}
+      KSU: ${{ inputs.use_ksu == false && github.event_name == 'workflow_dispatch' && '0' || '1' }}
     steps:
     - uses: actions/checkout@v4
 
